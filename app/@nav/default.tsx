@@ -1,3 +1,3 @@
 export default function NavDefault() {
-    return null
+    return "nav 兜底"
 }

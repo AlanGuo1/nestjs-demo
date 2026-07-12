@@ -1,3 +1,3 @@
 export default function HomeDefault() {
-    return null
+    return "home 兜底"
 }
