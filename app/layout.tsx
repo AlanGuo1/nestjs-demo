@@ -1,13 +1,23 @@
 
 
+import "./globals.css";
+
 export default function RootLayout({
   children,
-}: Readonly<{
+  home,
+  nav,
+}: {
   children: React.ReactNode;
-}>) {
+  home: React.ReactNode;
+  nav: React.ReactNode;
+}) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* {home}
+        {nav} */}
+      </body>
     </html>
   );
 }
