@@ -1,6 +1,9 @@
 "use client"
 import { useParams } from "next/navigation"
 import { useEffect } from "react"
+
+export const dynamic = 'force-dynamic'
+
 export default function You() {
     const params = useParams()
     const id = Array.isArray(params.id) && params.id.join('/') || []

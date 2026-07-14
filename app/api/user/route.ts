@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    // const query = request.nextUrl.searchParams
-    // const id = query.get('id')
-    // const name = query.get('name')
-    // console.log(id, name)
-    const { id } = await params
+export async function GET(request: NextRequest) {
+    const id = request.nextUrl.searchParams.get('id')
     return NextResponse.json({ message: 'Get请求', id })
 }    // 查询用户
 
