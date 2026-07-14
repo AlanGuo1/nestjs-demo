@@ -1,3 +1,4 @@
+import Script from "next/script"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -14,6 +15,7 @@ export default async function You() {
 
     return (
         <div>
+            {/* <Script src="https://unpkg.com/vue@3/dist/vue.global.js" /> */}
             <h2>static</h2>
         </div>
     );
