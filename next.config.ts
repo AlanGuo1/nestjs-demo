@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
+import  createMDX from "@next/mdx";
 
+const withMDX = createMDX({
+  //extension: /\.(md|mdx)$/, 
+})
 const nextConfig: NextConfig = {
   /* config options here */
   // reactCompiler: true,
+  pageExtensions:['mdx', 'md', 'tsx', 'ts', 'jsx', 'js'],
   reactStrictMode: false,
   cacheComponents: true, //缓存组件
   typescript: {
@@ -31,4 +36,4 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default nextConfig;
+export default withMDX(nextConfig);
