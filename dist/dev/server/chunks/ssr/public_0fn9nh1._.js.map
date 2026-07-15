@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 7, "column": 0}, "map": {"version":3,"sources":["file:///Users/guoxing/Desktop/%E9%A1%B9%E7%9B%AE/nextjs/public/Snipaste_2026-07-14_23-34-32.png.mjs%20%28structured%20image%20object%20with%20data%20url%29"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 1425, height: 891, blurWidth: 8, blurHeight: 5, blurDataURL: \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAiElEQVR42gF9AIL/AFCfzE+eyk2cyUqbyEeYxkOWxECUwjyRwABlocFqosFpn7xkmbhakK9QiqxNi7FNia8AN4OUQYCOTnR8THJ6XWxwO2FuMHGFRHKBAFl2d0ttcEl5gE2Jj2eLhUp+fEWPk0+VlABfhHpahHtZkpBhlZFah4JknY5noJJzopTQTjq/kNfwJwAAAABJRU5ErkJggg==\"};\n"],"names":["src","width","height","blurWidth","blurHeight","blurDataURL"],"mappings":";;;;AAAA;;uCACe;IAAEA,KAAAA,uKAAG;IAAEC,OAAO;IAAMC,QAAQ;IAAKC,WAAW;IAAGC,YAAY;IAAGC,aAAa;AAA4R"}}]
+}

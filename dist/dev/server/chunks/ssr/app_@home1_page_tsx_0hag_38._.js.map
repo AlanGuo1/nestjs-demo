@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Users/guoxing/Desktop/%E9%A1%B9%E7%9B%AE/nextjs/app/%40home1/page.tsx"],"sourcesContent":["\n\nexport default function You() {\n    return (\n        <div>\n            <h2>aa</h2>\n        </div>\n    );\n}\n"],"names":["You"],"mappings":";;;;;;AAEe,SAASA;IACpB,qBACI,8OAAC;kBACG,cAAA,8OAAC;sBAAG;;;;;;;;;;;AAGhB"}}]
+}

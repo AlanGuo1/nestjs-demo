@@ -7,12 +7,19 @@ export default async function You() {
     return (
         <div>
             <h2>Image</h2>
-            <Image quality={100} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" src={image2.default} loading="eager" alt="logo"
+            {/* <Image quality={100} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" src={image2.default} loading="eager" alt="logo"
             // style={{ width: "auto", height: "auto" }} height={1000} width={1000}
+            /> */}
+            <Image quality={100} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                src="/BQACAgUAAyEGAASHRsPbAAEXRChqV511sT3wtbhvTNM6bdNTFoV0zwACCSAAAm1OuFbLnp9KUNE5Pz0E.png"
+                loading="eager" alt="logo"
+                width={1000} height={1000}
             />
         </div>
     );
 }
+
+
 
 // import Image from "next/image"
 

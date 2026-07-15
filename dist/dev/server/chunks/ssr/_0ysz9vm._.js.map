@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Users/guoxing/Desktop/%E9%A1%B9%E7%9B%AE/nextjs/app/%28a%29/fetch/client.tsx"],"sourcesContent":["\"use client\"\nimport { useState } from \"react\";\n\nexport default function Client({ name }: { name: string }) {\n    const [random] = useState(() => Math.random())\n\n    return <h1 suppressHydrationWarning>{name} {random}</h1>\n}\n"],"names":["Client","name","random","Math","suppressHydrationWarning"],"mappings":";;;;;AACA;AADA;;;AAGe,SAASA,OAAO,EAAEC,IAAI,EAAoB;IACrD,MAAM,CAACC,OAAO,GAAG,IAAA,iNAAQ,EAAC,IAAMC,KAAKD,MAAM;IAE3C,qBAAO,8OAAC;QAAGE,wBAAwB;;YAAEH;YAAK;YAAEC;;;;;;;AAChD"}},
+    {"offset": {"line": 32, "column": 0}, "map": {"version":3,"sources":["file:///Users/guoxing/Desktop/%E9%A1%B9%E7%9B%AE/nextjs/node_modules/next/src/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['react-ssr']!.ReactJsxDevRuntime\n"],"names":["module","exports","require","vendored","ReactJsxDevRuntime"],"mappings":"AAAAA,OAAOC,OAAO,GACZC,QAAQ,4HACRC,QAAQ,CAAC,YAAY,CAAEC,kBAAkB","ignoreList":[0]}}]
+}
