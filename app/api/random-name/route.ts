@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-export const dynamic = "force-static";
+// export const dynamic = "force-static";
 
 export async function GET() {
     // const data = await fetch("https://www.mocklib.com/mock/random/name")

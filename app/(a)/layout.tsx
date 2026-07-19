@@ -1,6 +1,7 @@
 
 import { Noto_Sans_SC, Inter } from "next/font/google"
 import fontlocal from "next/font/local"
+// import "./index.less"
 
 const notoSansSC = Inter({
   weight: ["400", "500", "600", "700"],
@@ -18,7 +19,8 @@ export default function GroupLayout({
   children: React.ReactNode;
 }>) {
   return <div className="f-w text-2xl">
-    <div className={myFont.className}>
+    {/* <div className={myFont.className}> */}
+    <div >
       {children}
     </div>
   </div>;
