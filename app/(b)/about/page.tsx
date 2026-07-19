@@ -1,27 +1,55 @@
 "use client"
 import Link from "next/link"
-// 服务端组件不允许使用hooks，不能访问windows，document
-// 服务端组件可以包裹客户端组件，反之不行
+import styled from "styled-components"
 
-import { useEffect, useRef, useState } from "react"
+const Title = styled.h2`
+  color: #333;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+`
 
-export default function You() {
-    const [aa, bb] = useState("")
-    const cc = useRef(null)
-    useEffect(() => {
+const Container = styled.div`
+  padding: 20px;
+`
 
-    }, [])
+const NavLinks = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+`
 
+const NavLink = styled(Link)`
+  padding: 8px 16px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #333;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #667eea;
+    color: white;
+  }
+`
+
+export default function About() {
     return (
-        <div>
-
-            <h2>about</h2>
-            <Link className="pr-1.5 text-blue-500 text-sm" href="/img">img</Link>
-            <Link className="pr-1.5 text-blue-500 text-sm" href="/home">Home</Link>
-            <Link className="pr-1.5 text-blue-500 text-sm" href="/static">static</Link>
-            <Link className="pr-1.5 text-blue-500 text-sm" href="/fetch">fetch</Link>
-            <Link className="pr-1.5 text-blue-500 text-sm" href="/post/1">post1</Link>
-            <Link className="pr-1.5 text-blue-500 text-sm" href="/post/2">post2</Link>
-        </div>
-    );
+        <Container>
+            <Title>About Page</Title>
+            <NavLinks>
+                <NavLink href="/img">img</NavLink>
+                <NavLink href="/home">Home</NavLink>
+                <NavLink href="/static">static</NavLink>
+                <NavLink href="/fetch">fetch</NavLink>
+                <NavLink href="/post/1">post1</NavLink>
+                <NavLink href="/post/2">post2</NavLink>
+            </NavLinks>
+        </Container>
+    )
 }

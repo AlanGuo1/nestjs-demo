@@ -58,6 +58,9 @@ const nextConfig: NextConfig = {
   devIndicators: {
     position: 'top-left'
   },
+  sassOptions: {
+    additionalData: `$color:blue;`
+  },
   turbopack: {
     rules: {
       // 匹配所有 .less 文件
@@ -70,6 +73,9 @@ const nextConfig: NextConfig = {
   },
   /* config options here */
   // reactCompiler: true,
+  compiler: {
+    styledComponents: true
+  },
   pageExtensions: ['mdx', 'md', 'tsx', 'ts', 'jsx', 'js'],
   reactStrictMode: false,
   cacheComponents: true, //缓存组件
