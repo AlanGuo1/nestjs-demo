@@ -275,3 +275,8 @@
 .mdx-content ul li {
   @apply text-base;
 }
+
+.bald {
+  font-weight: bold;
+  font-style: italic;
+}
