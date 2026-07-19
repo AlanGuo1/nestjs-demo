@@ -1,43 +1,30 @@
-import { NextRequest, NextResponse, ProxyConfig } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
+import { locales, defaultLocale } from './app/dictionaries/index'
+import Negotiator from 'negotiator' // 解析Accept-Language请求头，按权重q排序语言数组
+import { match } from '@formatjs/intl-localematcher' // 客户端语言与项目支持语言做最优匹配
 
-// 解决跨域
-const corsHeader = {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization"
-}
-// 路由守卫
-export async function proxy(request: NextRequest) {
-    // OPTIONS 预检请求直接返回 200
-    if (request.method === "OPTIONS") {
-        return new NextResponse(null, { status: 200, headers: corsHeader })
+export default function proxy(req: NextRequest, res: NextResponse) {
+    if (req.nextUrl.pathname === "/") {
+        return NextResponse.next()
     }
+    if (locales.some(locale => req.nextUrl.pathname.startsWith(`/${locale}`))) {
+        return NextResponse.next()
+    }
+    // 1. 提取浏览器请求头里的语言偏好
+    const languages = new Negotiator({
+        headers: {
+            'accept-language': req.headers.get('accept-language') || ''
+        }
+    }).languages()
+    const language = match(languages, locales, defaultLocale)
+    req.nextUrl.pathname = `/${language}${req.nextUrl.pathname}`
 
-    const response = NextResponse.next()
-    Object.entries(corsHeader).forEach(([key, value]) => {
-        response.headers.set(key, value)
-    })
-    return response
+    console.log(languages)
+    return NextResponse.redirect(req.nextUrl)
 }
 
-// type: cookie queryc header
-export const config: ProxyConfig = {
-    matcher: "/api/:path*",
-    // matcher: [{
-    //     source: "/home:path*",
-    //     has: [
-    //         {
-    //             type: "query",
-    //             key: "id",
-    //             value: "11"
-    //         }
-    //     ],
-    //     missing: [
-    //         {
-    //             type: "query",
-    //             key: "id",
-    //             value: "22"
-    //         }
-    //     ],
-    // }],
+export const config = {
+    matcher: [
+        '/((?!api|_next/static|_next/image|favicon.ico|.well-known).*)',
+    ],
 }
