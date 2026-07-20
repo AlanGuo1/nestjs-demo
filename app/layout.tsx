@@ -4,6 +4,15 @@ import "./globals.css";
 import { JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import Script from "next/script";
+import './globals.css';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: '%s | 郭兴优选',
+  description: '小满优选描述',
+  keywords: ['小满优选', '优选'],
+};
+
 
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 

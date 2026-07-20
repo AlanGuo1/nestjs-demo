@@ -1,6 +1,28 @@
-"use client"
+// "use client"
 import Link from "next/link"
 import styled from "styled-components"
+import type { Metadata, ResolvingMetadata } from 'next';
+
+type Props = {
+  params: Promise<any>; // 动态路由参数 [id]
+  searchParams: Promise<any>; // ?a=1
+}
+
+type Parent = Promise<ResolvingMetadata>
+
+export async function generateMetadata(props: Props, parent: Parent): Promise<Metadata> {
+  // 静态路由不要 await params/searchParams，否则会触发动态渲染
+  // 如需访问动态数据，请在动态路由（如 [id]）中使用
+const data = await fetch('http://jsonplaceholder.typicode.com/posts/1', { next: { revalidate: 60 } }).then(res => res.json())
+
+return {
+  title: {
+    absolute: data.title,
+  },
+  description: data.body,
+}
+}
+
 
 const Title = styled.h2`
   color: #333;
@@ -39,17 +61,18 @@ const NavLink = styled(Link)`
 `
 
 export default function About() {
-    return (
-        <Container>
-            <Title>About Page</Title>
-            <NavLinks>
-                <NavLink href="/img">img</NavLink>
-                <NavLink href="/home">Home</NavLink>
-                <NavLink href="/static">static</NavLink>
-                <NavLink href="/fetch">fetch</NavLink>
-                <NavLink href="/post/1">post1</NavLink>
-                <NavLink href="/post/2">post2</NavLink>
-            </NavLinks>
-        </Container>
-    )
+
+  return (
+    <Container>
+      <Title>About Page</Title>
+      <NavLinks>
+        <NavLink href="/img">img</NavLink>
+        <NavLink href="/home">Home</NavLink>
+        <NavLink href="/static">static</NavLink>
+        <NavLink href="/fetch">fetch</NavLink>
+        <NavLink href="/post/1">post1</NavLink>
+        <NavLink href="/post/2">post2</NavLink>
+      </NavLinks>
+    </Container>
+  )
 }
