@@ -1,10 +1,31 @@
-# GET http://localhost:3000/api/user?id=2&name=张三 HTTP/1.1 
-
-POST http://localhost:3000/api/user HTTP/1.1 
+### 创建用户
+POST http://localhost:3000/api
 Content-Type: application/json
 
 {
-"id":11,
-"name":"zhangsan",
-"age":34
+    "name": "test8881",
+    "email": "11test@test.com",
+    "password": "1234561"
+}
+
+### 查询所有用户
+GET http://localhost:3000/api
+
+### 更新用户
+PATCH http://localhost:3000/api
+Content-Type: application/json
+
+{
+    "id": "cmruw27z00000ll06f6qvc348",
+    "name": "xiaoman",
+    "email": "xiaomansdasdas",
+    "password": "dasdasda"
+}
+
+### 删除用户
+DELETE http://localhost:3000/api
+Content-Type: application/json
+
+{
+    "id": "cmruw4uax0002ll06vx47ube8"
 }
