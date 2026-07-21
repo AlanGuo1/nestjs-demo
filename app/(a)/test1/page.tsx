@@ -1,44 +1,39 @@
-import type { Metadata } from 'next';
+'use client';
+import { onCLS, onINP, onLCP } from 'web-vitals'
+import { useEffect } from 'react';
 
-export async function generateMetadata(): Promise<Metadata> {
-  'use cache'
-  const data = await fetch('http://jsonplaceholder.typicode.com/posts/1')
-    .then(res => res.json());
-    console.log(data,'data')
-  return {
-    openGraph: {
-      title: data.title,
-    },
-    twitter: {
-      title: data.body
+export default function Home() {
+  useEffect(() => {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        onCLS(console.log)
+        onINP(console.log)
+        onLCP(console.log)
+      }
+    })
+    setTimeout(() => {
+      const box = document.getElementById('box');
+      const child = document.createElement('div');
+      child.style.width = '100px';
+      child.style.height = '100px';
+      child.style.backgroundColor = 'red';
+      box?.insertBefore(child, box.firstChild);
+    }, 1000);
+  }, [])
+
+  const handleClick = () => {
+    const startTime = Date.now();
+    while (Date.now() - startTime < 1000) {
+      // 空循环，持续占用主线程 1s
     }
-  }
-}
+    console.log('点击了');
+  };
 
-// export const metadata: Metadata = {
-//   openGraph: {
-//     title: 'Home',
-//     type: 'website',
-//     images: [{
-//       url: 'xxxxxsadsad.com',
-//       width: 1200,
-//       height: 630,
-//       alt: 'home',
-//     }],
-//     url: 'http://localhost:3000/home',
-//   }
-// }
-
-export default function HomePage() {
-  return <section>
-    <div>你已经登录进入test1页面</div>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Blog',
-        '@id': 'https://example.com/home',
-        name: '小满的博客',
-      })
-    }} />
-  </section>;
+  return (
+    <div>
+      <button onClick={handleClick}>点击</button>
+      <div id="box" />
+      <h1> Home</h1>
+    </div >
+  );
 }
