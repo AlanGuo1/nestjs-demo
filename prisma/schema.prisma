@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -8,16 +9,23 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  name      String    // 用户名
-  email     String    @unique // 邮箱
-  password  String    // 密码
-  createdAt DateTime  @default(now()) // 创建时间
-  updatedAt DateTime  @updatedAt // 更新时间
-  posts     Post[]    // 关联文章
+  id            String    @id @default(cuid())
+  name          String // 用户名
+  email         String    @unique // 邮箱
+  password      String? // 密码（可选，Better Auth 可能存储在 Account 表）
+  createdAt     DateTime  @default(now()) // 创建时间
+  updatedAt     DateTime  @updatedAt // 更新时间
+  posts         Post[] // 关联文章
+  emailVerified Boolean   @default(false)
+  image         String?
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
 }
 
 // 补齐缺失的 Post 模型（User 关联依赖它）
+
 model Post {
   id        String   @id @default(cuid())
   title     String
@@ -26,4 +34,52 @@ model Post {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }
