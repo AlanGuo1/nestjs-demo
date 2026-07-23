@@ -1,30 +1,48 @@
 "use client"
 import { useParams } from "next/navigation"
-import { useEffect } from "react"
+import { use, Suspense } from "react"
 
-// export const dynamic = 'force-dynamic'
+// 创建一个 Promise 来包装 fetch 请求
+async function fetchUser(id: string): Promise<Record<string, unknown>> {
+    const res = await fetch(`http://localhost:3000/api/user/${id}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+    })
+    return res.json()
+}
 
-export default function You() {
-    const params = useParams()
-    const id = Array.isArray(params.id) && params.id.join('/') || []
-
-    const getUser = async () => {
-        // 基本 POST 请求
-        const res = await fetch('http://localhost:3000/api/user/' + id, {
-            method: 'GET',
-            headers: { 'Content-Type': 'application/json' },
-            // body: JSON.stringify({ id }),
-        });
-        const data = await res.json();
-        console.log(data, "data")
-    }
-
-    useEffect(() => {
-        getUser()
-    }, [])
+function UserContent({ userPromise }: { userPromise: Promise<Record<string, unknown>> }) {
+    const userData = use(userPromise)
     return (
         <div>
             <h2>home-home-home</h2>
+            <pre>{JSON.stringify(userData, null, 2)}</pre>
         </div>
-    );
+    )
+}
+
+export default function You() {
+    const params = useParams()
+
+    // 安全地获取 id，处理 params 可能为 undefined 的情况
+    const id = params?.id
+        ? (Array.isArray(params.id) ? params.id.join('/') : params.id)
+        : ''
+
+    if (!id) {
+        return (
+            <div>
+                <h2>home-home-home</h2>
+                <p>No user ID provided</p>
+            </div>
+        )
+    }
+
+    const userPromise = fetchUser(id)
+
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <UserContent userPromise={userPromise} />
+        </Suspense>
+    )
 }
