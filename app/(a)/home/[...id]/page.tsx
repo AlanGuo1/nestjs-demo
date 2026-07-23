@@ -2,7 +2,7 @@
 import { useParams } from "next/navigation"
 import { use, Suspense } from "react"
 
-// 创建一个 Promise 来包装 fetch 请求
+// Fetch user data from API
 async function fetchUser(id: string): Promise<Record<string, unknown>> {
     const res = await fetch(`http://localhost:3000/api/user/${id}`, {
         method: 'GET',
