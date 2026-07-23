@@ -1,10 +1,11 @@
 "use client"
 
 import { useChat } from "@ai-sdk/react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, Suspense } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-export default function Chat() {
+
+function ChatContent() {
     const { messages, sendMessage, error, setMessages } = useChat()
     const [input, setInput] = useState("")
     const chatRef = useRef<HTMLDivElement>(null)
@@ -66,4 +67,12 @@ export default function Chat() {
         <Button onClick={handleSendMessage}>发送</Button>
 
     </div>)
+}
+
+export default function Chat() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <ChatContent />
+        </Suspense>
+    )
 }

@@ -1,13 +1,22 @@
 "use client"
-import { useParams } from "next/navigation";
-export default function Id() {
+import { Suspense } from "react"
+import { useParams } from "next/navigation"
+
+function IdContent() {
     const params = useParams()
-    console.log(params)
     const id = params.id
 
     return (
-        <div >
+        <div>
             <h2>Id=={id}</h2>
         </div>
-    );
+    )
+}
+
+export default function Id() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <IdContent />
+        </Suspense>
+    )
 }

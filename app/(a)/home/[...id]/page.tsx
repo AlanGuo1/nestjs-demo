@@ -21,7 +21,7 @@ function UserContent({ userPromise }: { userPromise: Promise<Record<string, unkn
     )
 }
 
-export default function You() {
+function UserPage() {
     const params = useParams()
 
     // 安全地获取 id，处理 params 可能为 undefined 的情况
@@ -43,6 +43,14 @@ export default function You() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
             <UserContent userPromise={userPromise} />
+        </Suspense>
+    )
+}
+
+export default function You() {
+    return (
+        <Suspense fallback={<div>Loading page...</div>}>
+            <UserPage />
         </Suspense>
     )
 }

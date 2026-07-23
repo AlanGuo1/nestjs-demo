@@ -1,7 +1,8 @@
+import { Suspense } from 'react'
 import { getDictionary } from '@/app/dictionaries/index'
 import SwitchI18n from './switchI18n'
 
-export default async function Home({ params }: { params: Promise<{ lang: 'en' | 'zh' | 'ja' | 'ko' }> }) {
+async function HomeContent({ params }: { params: Promise<{ lang: 'en' | 'zh' | 'ja' | 'ko' }> }) {
     const { lang } = await params
     const dictionary = await getDictionary(lang)
 
@@ -13,5 +14,13 @@ export default async function Home({ params }: { params: Promise<{ lang: 'en' | 
             <p>{dictionary.description}</p>
             <p>{dictionary.keywords}</p>
         </div>
+    )
+}
+
+export default async function Home({ params }: { params: Promise<{ lang: 'en' | 'zh' | 'ja' | 'ko' }> }) {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <HomeContent params={params} />
+        </Suspense>
     )
 }
