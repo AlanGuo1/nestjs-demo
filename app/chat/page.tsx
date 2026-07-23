@@ -16,7 +16,7 @@ export default function Chat() {
     }
 
     const handleRetry = () => {
-        // 清除错误状态，重新发送最后一条用户消息
+        // 清除错误状态，重新发送最后一条用户消息。测试推送
         const lastUserMsg = [...messages].reverse().find(m => m.role === "user")
         if (lastUserMsg) {
             const userText = lastUserMsg.parts
